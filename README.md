@@ -2,7 +2,7 @@
 
 A web-based port scanner for lab environments. It scans a host with Nmap, rates every open port as High, Medium or Low risk with a plain-language reason, and keeps a history of all scans.
 
-Built as a cybersecurity course project (Network Security: users have no visibility of open ports on their systems, and even when they do, they cannot tell which ones are dangerous).
+Many users have no visibility of which ports are open on their systems, and even when they do, they cannot tell which ones are dangerous. PortSentinel closes that gap by turning raw scan results into a ranked, readable risk report.
 
 ## Features
 - **Scan from the browser:** enter a target IP and get service names and versions via Nmap `-sV`.
