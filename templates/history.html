@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Scan history</h2>
+  {% if not scans %}<p class="muted">No scans yet.</p>{% else %}
+  <table>
+    <tr><th>#</th><th>Target</th><th>Time</th><th>Open</th><th>High</th><th>Medium</th><th>Low</th><th></th></tr>
+    {% for s in scans %}
+    <tr>
+      <td>{{ s.id }}</td><td>{{ s.target }}</td><td>{{ s.scanned_at }}</td>
+      <td>{{ s.open_count }}</td><td>{{ s.high }}</td><td>{{ s.medium }}</td><td>{{ s.low }}</td>
+      <td><a href="{{ url_for('result', scan_id=s.id) }}">View</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+</div>
+{% endblock %}

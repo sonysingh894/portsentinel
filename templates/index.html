@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Scan a lab host</h2>
+  <p class="muted">Enter a single private IP address (for example your Metasploitable2 VM).
+     Public addresses are blocked by design. A scan takes about a minute.</p>
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+  <form method="post" action="{{ url_for('scan') }}">
+    <input type="text" name="target" placeholder="192.168.56.101" required>
+    <button type="submit">Start scan</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PortSentinel</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #f4f6fb; color: #2b2f3a; margin: 0; }
+  header { background: #dfe7fb; padding: 14px 32px; display: flex; gap: 24px; align-items: center; }
+  header h1 { margin: 0; font-size: 20px; }
+  header a { color: #3b4a8a; text-decoration: none; font-weight: 600; }
+  main { max-width: 1000px; margin: 28px auto; padding: 0 24px; }
+  .card { background: #fff; border-radius: 10px; padding: 24px; box-shadow: 0 1px 4px #0001; }
+  input[type=text] { padding: 10px; width: 260px; border: 1px solid #bbc3dd; border-radius: 6px; }
+  button { padding: 10px 18px; border: 0; border-radius: 6px; background: #b9c8f5; font-weight: 600; cursor: pointer; }
+  table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e6e9f2; font-size: 14px; }
+  th { background: #eef1fa; }
+  .badge { padding: 3px 10px; border-radius: 12px; font-weight: 600; font-size: 12px; }
+  .High { background: #fbd5d5; } .Medium { background: #fdeccb; } .Low { background: #d6f0dd; }
+  .error { background: #fbd5d5; padding: 10px 14px; border-radius: 6px; margin-bottom: 14px; }
+  .muted { color: #6b7280; font-size: 14px; }
+  @media print { header, button, .noprint { display: none; } body { background: #fff; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>PortSentinel</h1>
+  <a href="{{ url_for('index') }}">New scan</a>
+  <a href="{{ url_for('history') }}">History</a>
+</header>
+<main>{% block content %}{% endblock %}</main>
+</body>
+</html>

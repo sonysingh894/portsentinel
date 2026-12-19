@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Scan report: {{ scan.target }}</h2>
+  <p class="muted">Scan #{{ scan.id }} | {{ scan.scanned_at }} |
+     {{ scan.open_count }} open ports |
+     <span class="badge High">High {{ scan.high }}</span>
+     <span class="badge Medium">Medium {{ scan.medium }}</span>
+     <span class="badge Low">Low {{ scan.low }}</span></p>
+  <button class="noprint" onclick="window.print()">Print / save as PDF</button>
+  <table>
+    <tr><th>Port</th><th>Service</th><th>Version</th><th>Risk</th><th>Why it matters</th></tr>
+    {% for f in findings %}
+    <tr>
+      <td>{{ f.port }}/{{ f.protocol }}</td><td>{{ f.service }}</td><td>{{ f.version }}</td>
+      <td><span class="badge {{ f.risk }}">{{ f.risk }}</span></td><td>{{ f.reason }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}
